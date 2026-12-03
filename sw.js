@@ -3,12 +3,7 @@ const CACHE = 'corre-joao-v1';
 const CORE = [
   './',
   './index.html',
-  './manifest.webmanifest',
-  './logo.png',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-512-maskable.png',
-  './apple-touch-icon.png'
+  './manifest.webmanifest'
 ];
 
 self.addEventListener('install', (event) => {
