@@ -4,15 +4,17 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
-<meta name="theme-color" content="#facc15"/>
+<meta name="theme-color" content="#071426"/>
 <meta name="description" content="Corre, João! — jogo 3D infinito com 3 pistas, estilo Subway Surfers."/>
 <link rel="manifest" href="manifest.webmanifest"/>
+<link rel="stylesheet" href="./upgrade.css"/>
+<script src="./upgrade.js"></script>
 <link rel="icon" href="data:,"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Corre, João!"/>
-<title>Corre, João! — Jogo 3D com 3 Pistas</title>
+<title>Corre, João! — Corrida Urbana 3D</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -117,7 +119,7 @@
 <div class="lobby-hero"><div class="lobby-copy"><span class="lobby-kicker">SUA PRÓXIMA CORRIDA COMEÇA AQUI</span><h1>DOMINE<br>OS TRILHOS<span>.</span></h1><p>Desvie dos obstáculos, colete moedas e supere seu recorde.</p></div><div class="lobby-runner"><div class="runner-orbit"></div><div class="runner-emoji">🏃🏻‍♂️</div><span>3 PISTAS • INFINITO</span></div></div>
 <div class="lobby-record"><div><small>SEU RECORDE</small><b id="lobbyRecord">0</b></div><div class="record-medal">🏅</div><div class="record-caption">Continue correndo<br>para subir no ranking</div></div>
 <div class="lobby-actions"><button class="lobby-play" id="startBtn"><span>▶</span> JOGAR</button><button class="lobby-shop" id="shopBtnStart"><span>♟</span><b>LOJA</b><small>PERSONAGENS E MELHORIAS</small></button></div>
-<div class="lobby-bottom"><span>◈ MISSÕES <b>EM BREVE</b></span><span>♙ PERFIL</span><span>⚙ CONFIGURAÇÕES</span></div><p class="lobby-controls">No celular: deslize para mudar de pista, pular e deslizar</p></div></div>
+<div class="lobby-bottom"><button id="missionsBtn" type="button"><span>◈ MISSÕES</span><b>DESAFIOS DIÁRIOS</b></button><button id="profileBtn" type="button"><span>♙ PERFIL</span><b>ESTATÍSTICAS</b></button><button id="settingsBtn" type="button"><span>⚙ AJUSTES</span><b>CONTROLES E ÁUDIO</b></button></div><p class="lobby-controls">No celular: deslize para mudar de pista, pular e deslizar</p></div></div>
 
 <!-- GAME OVER -->
 <div class="overlay center hidden" id="overOverlay">
@@ -171,7 +173,7 @@
     <p style="font-size:11px;opacity:.65;margin-top:12px">Compras e moedas ficam salvas neste dispositivo.</p>
   </div>
 </div>
-<div class="controls" id="controls">
+<div class="overlay center hidden" id="missionsOverlay"><div class="card extra-card"><div class="extra-head"><div><small>PROGRESSO</small><h2>MISSÕES DIÁRIAS</h2></div><button class="shop-close" id="closeMissionsBtn">FECHAR ✕</button></div><p>Complete desafios durante suas corridas e receba moedas.</p><div id="missionList" class="mission-list"></div><div class="mission-footer">As missões renovam diariamente.</div></div></div><div class="overlay center hidden" id="settingsOverlay"><div class="card extra-card"><div class="extra-head"><div><small>PERSONALIZE</small><h2>CONFIGURAÇÕES</h2></div><button class="shop-close" id="closeSettingsBtn">FECHAR ✕</button></div><div class="setting-row"><div><b>EFEITOS SONOROS</b><small>Moedas, saltos e colisões</small></div><button class="setting-toggle" id="soundToggle">LIGADO</button></div><div class="setting-row"><div><b>VIBRAÇÃO</b><small>Resposta tátil no celular</small></div><button class="setting-toggle" id="vibrationToggle">LIGADO</button></div><div class="setting-row"><div><b>QUALIDADE GRÁFICA</b><small>Equilíbrio entre visual e desempenho</small></div><button class="setting-toggle" id="qualityToggle">ALTA</button></div><button class="ghostbtn" id="resetProgressBtn">REINICIAR PROGRESSO LOCAL</button><p class="settings-note">Seu progresso fica salvo neste dispositivo.</p></div></div><div class="overlay center hidden" id="profileOverlay"><div class="card extra-card"><div class="extra-head"><div><small>SEU DESEMPENHO</small><h2>PERFIL DO CORREDOR</h2></div><button class="shop-close" id="closeProfileBtn">FECHAR ✕</button></div><div class="profile-grid"><div><b id="profileBest">0</b><small>RECORDE</small></div><div><b id="profileRuns">0</b><small>CORRIDAS</small></div><div><b id="profileDistance">0m</b><small>DISTÂNCIA TOTAL</small></div><div><b id="profileCoins">0</b><small>MOEDAS COLETADAS</small></div></div><p class="settings-note">Continue jogando para melhorar suas estatísticas.</p></div></div><div class="controls" id="controls">
   <div class="group">
     <button class="cbtn" id="btnLeft" aria-label="Esquerda"><span class="inner">◀<small>Esq</small></span></button>
     <button class="cbtn" id="btnRight" aria-label="Direita"><span class="inner">▶<small>Dir</small></span></button>
@@ -198,7 +200,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   var spawnTimer=0, coinTimer=0, runTime=0, powerupTimer=7, magnetTime=0, doubleTime=0;
   
   try{best=Math.max(0,Number(localStorage.getItem('correJoaoBest'))||0);}catch(e){}
-  var audioCtx=null;
+  var audioCtx=null, gamePrefs={sound:true,vibration:true,quality:"high"};
   var wallet=0, ownedSkins=['classic'], selectedSkin='classic', coinBoostLevel=0, shieldLevel=0, runShields=0;
   try{
     var savedShop=JSON.parse(localStorage.getItem('correJoaoShop')||'{}');
@@ -250,7 +252,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
 
   function initAudio(){ if(!audioCtx){ try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(audioCtx&&audioCtx.state==='suspended') audioCtx.resume(); }
   function beep(freq,dur,type,vol){
-    if(!audioCtx) return;
+    if(!gamePrefs.sound || !audioCtx) return;
     var o=audioCtx.createOscillator(), g=audioCtx.createGain();
     o.type=type||'sine'; o.frequency.value=freq; g.gain.value=vol||0.12;
     g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+dur);
@@ -271,7 +273,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   camera.lookAt(0,1.2,-10);
   renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setSize(innerWidth,innerHeight);
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFShadowMap;
   renderer.outputEncoding=THREE.sRGBEncoding;
@@ -553,7 +555,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
     runShields=shieldLevel;
     currentLane=1; targetX=0; player.position.set(0,0.35,0); playerBody.scale.y=1; playerBody.rotation.z=0;
     vy=0; isJumping=false; isSliding=false; speed=baseSpeed; score=0; coins=0; distance=0; runTime=0; spawnTimer=1.2;
-    state='playing';
+    state='playing'; if(window.cjUpgrade)window.cjUpgrade.runStart();
     document.getElementById('startOverlay').classList.add('hidden');
     document.getElementById('overOverlay').classList.add('hidden');
     document.getElementById('pauseOverlay').classList.add('hidden');
@@ -561,9 +563,9 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
     updateHUD();
   }
   function gameOver(reason){
-    state='over'; sndCrash();
+    state='over'; if(window.cjUpgrade)window.cjUpgrade.runEnd(); sndCrash();
     var f=document.getElementById('flash'); f.style.opacity=0.55; setTimeout(function(){f.style.opacity=0},180);
-    if(navigator.vibrate) navigator.vibrate(120);
+    if(gamePrefs.vibration && navigator.vibrate) navigator.vibrate(120);
     var final=Math.floor(score);
     if(final>best) best=final;
     try{localStorage.setItem('correJoaoBest',String(best));}catch(e){}
@@ -620,7 +622,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
         if(magnetTime>0) magnetTime=Math.max(0,magnetTime-dt);
         if(doubleTime>0) doubleTime=Math.max(0,doubleTime-dt);
         speed=Math.min(38, baseSpeed + runTime*0.22);
-        distance+= speed*dt*0.9;
+        distance+= speed*dt*0.9; if(window.cjUpgrade)window.cjUpgrade.distance(speed*dt*0.9);
         score+= speed*dt*1.6;
         // player lane lerp
         player.position.x += (targetX - player.position.x)*Math.min(1, dt*14);
@@ -690,7 +692,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
           var dz2=Math.abs(c.mesh.position.z);
           if(magnetTime>0){c.mesh.position.x+=(player.position.x-c.mesh.position.x)*Math.min(1,dt*5);}
           if((c.lane===currentLane || magnetTime>0) && dz2<1.0 && player.position.y<1.9){
-            coins++; score+=25; addWallet((1+coinBoostLevel)*(doubleTime>0?2:1)); sndCoin(); if(coins%10===0) showToast(coins+' MOEDAS! + bônus');
+            coins++; score+=25; if(window.cjUpgrade)window.cjUpgrade.coin(); addWallet((1+coinBoostLevel)*(doubleTime>0?2:1)); sndCoin(); if(coins%10===0) showToast(coins+' MOEDAS! + bônus');
             scene.remove(c.mesh); coinsArr.splice(j,1); continue;
           }
           if(c.mesh.position.z>10){ scene.remove(c.mesh); coinsArr.splice(j,1); }
@@ -713,8 +715,12 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
     }catch(e){ console.error(e); }
     renderer.render(scene,camera);
   }
+  window.cjUpgrade=window.CorreJoaoUpgrade({best:function(){return best;},reward:function(n){wallet+=n;saveShop();renderShop();showToast('+'+n+' MOEDAS');},sound:function(v){gamePrefs.sound=v;},vibration:function(v){gamePrefs.vibration=v;},quality:function(v){gamePrefs.quality=v;renderer.setPixelRatio(Math.min(devicePixelRatio,v==='high'?1.7:1));},reset:function(){['correJoaoShop','correJoaoBest','correJoaoStats','correJoaoDaily'].forEach(function(k){localStorage.removeItem(k);});location.reload();}});
+  gamePrefs.sound=window.cjUpgrade.sound(); gamePrefs.vibration=window.cjUpgrade.vibration();
+  updateHUD();
   animate();
 
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&state==='playing'){state='paused';document.getElementById('pauseOverlay').classList.remove('hidden');}});
   window.addEventListener('resize',function(){
     camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);
   });
