@@ -716,7 +716,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
     renderer.render(scene,camera);
   }
   window.cjUpgrade=window.CorreJoaoUpgrade({best:function(){return best;},reward:function(n){wallet+=n;saveShop();renderShop();showToast('+'+n+' MOEDAS');},sound:function(v){gamePrefs.sound=v;},vibration:function(v){gamePrefs.vibration=v;},quality:function(v){gamePrefs.quality=v;renderer.setPixelRatio(Math.min(devicePixelRatio,v==='high'?1.7:1));},reset:function(){['correJoaoShop','correJoaoBest','correJoaoStats','correJoaoDaily'].forEach(function(k){localStorage.removeItem(k);});location.reload();}});
-  gamePrefs.sound=window.cjUpgrade.sound(); gamePrefs.vibration=window.cjUpgrade.vibration();
+  gamePrefs.sound=window.cjUpgrade.sound(); gamePrefs.vibration=window.cjUpgrade.vibration(); gamePrefs.quality=window.cjUpgrade.quality(); renderer.setPixelRatio(Math.min(devicePixelRatio,gamePrefs.quality==='high'?1.7:1));
   updateHUD();
   animate();
 
