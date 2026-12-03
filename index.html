@@ -665,7 +665,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
         // powerups: magnet, moedas em dobro e escudo extra
         for(var p=powerups.length-1;p>=0;p--){
           var pu=powerups[p]; pu.mesh.position.z+=move; pu.mesh.rotation.y+=dt*2.8; pu.mesh.rotation.z+=dt*1.2;
-          if(pu.mesh.position.z>-1.0 && pu.mesh.position.z<1.0 && pu.mesh.position.x===lanes[currentLane]){
+          if(Math.abs(pu.mesh.position.z)<1.25 && Math.abs(pu.mesh.position.x-lanes[currentLane])<0.9){
             if(pu.type==='magnet'){magnetTime=8;showToast('ÍMÃ ATIVADO · 8 SEGUNDOS');}
             else if(pu.type==='double'){doubleTime=8;showToast('MOEDAS EM DOBRO · 8 SEGUNDOS');}
             else {runShields++;showToast('ESCUDO EXTRA COLETADO');}
