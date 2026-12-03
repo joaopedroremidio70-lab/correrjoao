@@ -395,7 +395,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   var earMat=mat(0x082f49,0.28,0.25), glowMat=new THREE.MeshStandardMaterial({color:0x67e8f9,emissive:0x0891b2,emissiveIntensity:1.2});
   [-0.29,0.29].forEach(function(x){var ear=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.25,0.16),earMat);ear.position.set(x,2.03,0.02);neonGear.add(ear);var glow=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.06,0.17),glowMat);glow.position.set(x,2.03,0.1);neonGear.add(glow);});
   var neonBand=new THREE.Mesh(new THREE.TorusGeometry(0.29,0.045,8,24,Math.PI),glowMat);neonBand.rotation.z=Math.PI;neonBand.position.set(0,2.12,0);neonGear.add(neonBand);playerBody.add(neonGear);
-  var shadowHood=new THREE.Mesh(new THREE.SphereGeometry(0.39,16,12),mat(0x17132d,0.85));shadowHood.scale.set(1.12,1.08,0.9);shadowHood.position.set(0,2.04,-0.04);playerBody.add(shadowHood);
+  var shadowHood=new THREE.Mesh(new THREE.SphereGeometry(0.4,16,12,0,Math.PI*2,0,1.45),mat(0x17132d,0.85));shadowHood.scale.set(1.12,1.08,0.9);shadowHood.position.set(0,2.03,-0.02);playerBody.add(shadowHood);
   var mask=new THREE.Mesh(new THREE.BoxGeometry(0.43,0.18,0.08),mat(0x0f172a,0.45));mask.position.set(0,1.94,0.31);playerBody.add(mask);
   var flameCrest=new THREE.Group(), flameMat=new THREE.MeshStandardMaterial({color:0xf97316,emissive:0x9a3412,emissiveIntensity:0.65});
   [-0.13,0,0.13].forEach(function(x,j){var spike=new THREE.Mesh(new THREE.ConeGeometry(0.095,0.34+(j===1?0.12:0),8),flameMat);spike.position.set(x,2.43,0);spike.rotation.z=x*1.8;flameCrest.add(spike);});playerBody.add(flameCrest);
