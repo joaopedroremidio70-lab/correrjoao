@@ -80,6 +80,13 @@
   .shop-item p{font-size:12px;margin:0 0 10px;min-height:34px}
   .shop-item button{width:100%;padding:10px;border:0;border-radius:9px;background:#facc15;color:#111827;font-weight:900}
   .shop-item button:disabled{background:#334155;color:#cbd5e1}
+  .character-card{display:flex;flex-direction:column}
+  .character-art{height:112px;border-radius:11px;margin-bottom:10px;display:grid;place-items:center;font-size:54px;border:1px solid rgba(255,255,255,.16);text-shadow:0 5px 18px rgba(0,0,0,.45)}
+  .art-classic{background:radial-gradient(circle at 50% 25%,#fb923c,#7c2d12)}
+  .art-neon{background:radial-gradient(circle at 50% 25%,#22d3ee,#082f49)}
+  .art-shadow{background:radial-gradient(circle at 50% 25%,#8b5cf6,#1e1b4b)}
+  .art-flame{background:radial-gradient(circle at 50% 25%,#fbbf24,#7f1d1d)}
+  .character-card p{flex:1;min-height:48px}
   .shop-close{border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(255,255,255,.08);color:white;padding:9px 12px;font-weight:800}
   @media(max-width:420px){.shop-grid{grid-template-columns:1fr}.shop-item p{min-height:0}}
 </style>
@@ -158,12 +165,12 @@
       <div><div style="color:#facc15;font-size:11px;font-weight:900;letter-spacing:.12em">PERSONALIZAÇÃO</div><h2 style="font-size:28px">LOJA</h2></div>
       <div style="text-align:right"><div class="shop-wallet" id="shopWallet">0 moedas</div><button class="shop-close" id="closeShopBtn">FECHAR ✕</button></div>
     </div>
-    <h3 style="margin:12px 0 9px;font-size:14px">PERSONAGENS</h3>
+    <h3 style="margin:12px 0 9px;font-size:14px">ESCOLHA SEU CORREDOR</h3>
     <div class="shop-grid" id="skinShop">
-      <div class="shop-item"><h3>Clássico</h3><p>O visual original do corredor.</p><button disabled data-skin="classic">Selecionado</button></div>
-      <div class="shop-item"><h3>Neon</h3><p>Estilo elétrico com detalhes ciano.</p><button data-skin="neon">Desbloquear · 150</button></div>
-      <div class="shop-item"><h3>Sombrio</h3><p>Visual escuro com acabamento violeta.</p><button data-skin="shadow">Desbloquear · 250</button></div>
-      <div class="shop-item"><h3>Chamas</h3><p>Visual vermelho com detalhes dourados.</p><button data-skin="flame">Desbloquear · 400</button></div>
+      <div class="shop-item character-card"><div class="character-art art-classic">🧢</div><h3>JOÃO — O CLÁSSICO</h3><p>Equilibrado e pronto para qualquer trilho.</p><button disabled data-skin="classic">Selecionado</button></div>
+      <div class="shop-item character-card"><div class="character-art art-neon">⚡</div><h3>KAI — O VELOZ</h3><p>Visual tecnológico, fones luminosos e energia ciano.</p><button data-skin="neon">Desbloquear · 150</button></div>
+      <div class="shop-item character-card"><div class="character-art art-shadow">🌑</div><h3>NOX — O SOMBRIO</h3><p>Capuz escuro, máscara e detalhes violeta.</p><button data-skin="shadow">Desbloquear · 250</button></div>
+      <div class="shop-item character-card"><div class="character-art art-flame">🔥</div><h3>ÍCARO — O INCENDIÁRIO</h3><p>Cabelo em chamas, jaqueta vermelha e detalhes dourados.</p><button data-skin="flame">Desbloquear · 400</button></div>
     </div>
     <h3 style="margin:18px 0 9px;font-size:14px">MELHORIAS PERMANENTES</h3>
     <div class="shop-grid">
@@ -213,10 +220,10 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   function saveShop(){try{localStorage.setItem('correJoaoShop',JSON.stringify({wallet:wallet,ownedSkins:ownedSkins,selectedSkin:selectedSkin,coinBoostLevel:coinBoostLevel,shieldLevel:shieldLevel}));}catch(e){}}
   function addWallet(amount){wallet+=amount;saveShop();renderShop();}
   var skinData={
-    classic:{name:'Clássico',shirt:0xf97316,pants:0x1e3a8a,accent:0x0ea5e9,skin:0xfbbf24,cap:0xdc2626},
-    neon:{name:'Neon',shirt:0x0891b2,pants:0x172554,accent:0x67e8f9,skin:0xf1c27d,cap:0x22d3ee},
-    shadow:{name:'Sombrio',shirt:0x312e81,pants:0x111827,accent:0xa78bfa,skin:0xc7a58b,cap:0x7c3aed},
-    flame:{name:'Chamas',shirt:0xb91c1c,pants:0x292524,accent:0xfbbf24,skin:0xd6a06f,cap:0xf97316}
+    classic:{name:'João — O Clássico',shirt:0xf97316,pants:0x1e3a8a,accent:0x0ea5e9,skin:0xfbbf24,cap:0xdc2626},
+    neon:{name:'Kai — O Veloz',shirt:0x0891b2,pants:0x172554,accent:0x67e8f9,skin:0xf1c27d,cap:0x22d3ee},
+    shadow:{name:'Nox — O Sombrio',shirt:0x312e81,pants:0x111827,accent:0xa78bfa,skin:0xc7a58b,cap:0x7c3aed},
+    flame:{name:'Ícaro — O Incendiário',shirt:0xb91c1c,pants:0x292524,accent:0xfbbf24,skin:0xd6a06f,cap:0xf97316}
   };
   function applySkin(){
     if(!player || !player.userData.skinParts) return;
@@ -224,6 +231,10 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
     p.torso.color.setHex(d.shirt); p.arms.color.setHex(d.shirt); p.legs.color.setHex(d.pants);
     p.pack.color.setHex(d.accent); p.head.color.setHex(d.skin); p.cap.color.setHex(d.cap);
     p.stripe.color.setHex(d.accent); p.shoes.color.setHex(0x111827);
+    if(p.neonGear) p.neonGear.visible=selectedSkin==='neon';
+    if(p.shadowHood) p.shadowHood.visible=selectedSkin==='shadow';
+    if(p.flameCrest) p.flameCrest.visible=selectedSkin==='flame';
+    if(p.mask) p.mask.visible=selectedSkin==='shadow';
   }
   function renderShop(){
     var walletEl=document.getElementById('shopWallet'); if(!walletEl)return;
@@ -379,12 +390,21 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   var shoeR=shoeL.clone(); shoeR.position.x=0.22;
   legPivotL.add(shoeL); legPivotR.add(shoeR);
   playerBody.add(legPivotL,legPivotR,torso,pack,armPivotL,armPivotR,head,cap,brim,torsoStripe,eyeL,eyeR);
+  // Acessórios exclusivos: cada corredor tem uma silhueta própria no jogo.
+  var neonGear=new THREE.Group();
+  var earMat=mat(0x082f49,0.28,0.25), glowMat=new THREE.MeshStandardMaterial({color:0x67e8f9,emissive:0x0891b2,emissiveIntensity:1.2});
+  [-0.29,0.29].forEach(function(x){var ear=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.25,0.16),earMat);ear.position.set(x,2.03,0.02);neonGear.add(ear);var glow=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.06,0.17),glowMat);glow.position.set(x,2.03,0.1);neonGear.add(glow);});
+  var neonBand=new THREE.Mesh(new THREE.TorusGeometry(0.29,0.045,8,24,Math.PI),glowMat);neonBand.rotation.z=Math.PI;neonBand.position.set(0,2.12,0);neonGear.add(neonBand);playerBody.add(neonGear);
+  var shadowHood=new THREE.Mesh(new THREE.SphereGeometry(0.39,16,12),mat(0x17132d,0.85));shadowHood.scale.set(1.12,1.08,0.9);shadowHood.position.set(0,2.04,-0.04);playerBody.add(shadowHood);
+  var mask=new THREE.Mesh(new THREE.BoxGeometry(0.43,0.18,0.08),mat(0x0f172a,0.45));mask.position.set(0,1.94,0.31);playerBody.add(mask);
+  var flameCrest=new THREE.Group(), flameMat=new THREE.MeshStandardMaterial({color:0xf97316,emissive:0x9a3412,emissiveIntensity:0.65});
+  [-0.13,0,0.13].forEach(function(x,j){var spike=new THREE.Mesh(new THREE.ConeGeometry(0.095,0.34+(j===1?0.12:0),8),flameMat);spike.position.set(x,2.43,0);spike.rotation.z=x*1.8;flameCrest.add(spike);});playerBody.add(flameCrest);
   player.add(playerBody);
   player.position.set(0,0.35,0);
   scene.add(player);
   // expose pivots for anim
   
-  player.userData={legL:legPivotL,legR:legPivotR,armL:armPivotL,armR:armPivotR,skinParts:{torso:torso.material,arms:armL.material,legs:legL.material,pack:pack.material,head:head.material,cap:cap.material,stripe:torsoStripe.material,shoes:shoeMat}};
+  player.userData={legL:legPivotL,legR:legPivotR,armL:armPivotL,armR:armPivotR,skinParts:{torso:torso.material,arms:armL.material,legs:legL.material,pack:pack.material,head:head.material,cap:cap.material,stripe:torsoStripe.material,shoes:shoeMat,neonGear:neonGear,shadowHood:shadowHood,flameCrest:flameCrest,mask:mask}};
   applySkin();
 
   // Obstacle factories
