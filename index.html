@@ -212,16 +212,16 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   function saveShop(){try{localStorage.setItem('correJoaoShop',JSON.stringify({wallet:wallet,ownedSkins:ownedSkins,selectedSkin:selectedSkin,coinBoostLevel:coinBoostLevel,shieldLevel:shieldLevel}));}catch(e){}}
   function addWallet(amount){wallet+=amount;saveShop();renderShop();}
   var skinData={
-    classic:{name:'João — O Clássico',shirt:0xf97316,pants:0x1e3a8a,accent:0x0ea5e9,skin:0xfbbf24,cap:0xdc2626},
-    neon:{name:'Kai — O Veloz',shirt:0x0891b2,pants:0x172554,accent:0x67e8f9,skin:0xf1c27d,cap:0x22d3ee},
-    shadow:{name:'Nox — O Sombrio',shirt:0x312e81,pants:0x111827,accent:0xa78bfa,skin:0xc7a58b,cap:0x7c3aed},
-    flame:{name:'Ícaro — O Incendiário',shirt:0xb91c1c,pants:0x292524,accent:0xfbbf24,skin:0xd6a06f,cap:0xf97316}
+    classic:{name:'João — O Clássico',shirt:0x1769aa,pants:0x172554,accent:0xf59e0b,skin:0xe8b18c,hair:0x38251f,cap:0xdc2626},
+    neon:{name:'Kai — O Veloz',shirt:0x0891b2,pants:0x172554,accent:0x67e8f9,skin:0xe8b18c,hair:0x172033,cap:0x22d3ee},
+    shadow:{name:'Nox — O Sombrio',shirt:0x312e81,pants:0x111827,accent:0xa78bfa,skin:0xc58f70,hair:0x171321,cap:0x7c3aed},
+    flame:{name:'Ícaro — O Incendiário',shirt:0xb91c1c,pants:0x292524,accent:0xfbbf24,skin:0xd6a06f,hair:0x54251d,cap:0xf97316}
   };
   function applySkin(){
     if(!player || !player.userData.skinParts) return;
     var d=skinData[selectedSkin]||skinData.classic, p=player.userData.skinParts;
     p.torso.color.setHex(d.shirt); p.arms.color.setHex(d.shirt); p.legs.color.setHex(d.pants);
-    p.pack.color.setHex(d.accent); p.head.color.setHex(d.skin); p.cap.color.setHex(d.cap);
+    p.pack.color.setHex(d.accent); p.head.color.setHex(d.skin); if(p.hair) p.hair.color.setHex(d.hair||0x38251f);
     p.stripe.color.setHex(d.accent); p.shoes.color.setHex(0x111827); if(p.hands) p.hands.color.setHex(d.skin);
     if(p.neonGear) p.neonGear.visible=selectedSkin==='neon';
     if(p.shadowHood) p.shadowHood.visible=selectedSkin==='shadow';
@@ -384,24 +384,24 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   var earR=earL.clone(); earR.position.x=0.46;
   var eyeMat=new THREE.MeshStandardMaterial({color:0x171717,roughness:0.28});
   var eyeWhite=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.3});
-  var eyeL=new THREE.Mesh(new THREE.BoxGeometry(0.105,0.15,0.045),eyeMat); eyeL.position.set(-0.18,2.51,0.405);
+  var eyeL=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.17,0.05),eyeMat); eyeL.position.set(-0.18,2.51,0.405);
   var eyeR=eyeL.clone(); eyeR.position.x=0.18;
   var eyeGlintL=new THREE.Mesh(new THREE.BoxGeometry(0.035,0.045,0.018),eyeWhite); eyeGlintL.position.set(-0.20,2.55,0.432);
   var eyeGlintR=eyeGlintL.clone(); eyeGlintR.position.x=0.16;
-  var browL=new THREE.Mesh(new THREE.BoxGeometry(0.19,0.045,0.035),hairMat); browL.position.set(-0.18,2.66,0.414); browL.rotation.z=-0.10;
+  var browL=new THREE.Mesh(new THREE.BoxGeometry(0.20,0.05,0.035),hairMat); browL.position.set(-0.18,2.66,0.414); browL.rotation.z=-0.10;
   var browR=browL.clone(); browR.position.x=0.18; browR.rotation.z=0.10;
-  var mouth=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.09,0.04),mat(0x542b25,0.45)); mouth.position.set(0,2.30,0.414);
+  var mouth=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.075,0.04),mat(0x542b25,0.45)); mouth.position.set(0,2.30,0.414);
   var teeth=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.025,0.018),eyeWhite); teeth.position.set(0,2.333,0.438);
   // Cabelo castanho em volume, franja e mechas pontudas; sem boné genérico.
-  var hairCap=new THREE.Mesh(new THREE.BoxGeometry(0.88,0.27,0.84),hairMat); hairCap.position.set(0,2.88,-0.015);
+  var hairCap=new THREE.Mesh(new THREE.BoxGeometry(0.88,0.20,0.82),hairMat); hairCap.position.set(0,2.96,-0.015);
   var hairBack=new THREE.Mesh(new THREE.BoxGeometry(0.82,0.40,0.22),hairMat); hairBack.position.set(0,2.63,-0.38);
   var hairFront=new THREE.Group();
-  [[-0.30,2.82,0.34,0.27],[-0.14,2.91,0.37,0.32],[0.04,2.91,0.36,0.35],[0.22,2.84,0.34,0.29],[0.34,2.75,0.25,0.22]].forEach(function(v){
+  [[-0.32,2.98,0.34,0.42],[-0.16,3.06,0.36,0.48],[0.04,3.08,0.36,0.52],[0.23,3.00,0.34,0.44],[0.37,2.91,0.25,0.34]].forEach(function(v){
     var lock=new THREE.Mesh(new THREE.ConeGeometry(0.16,v[3],6),hairMat);
     lock.position.set(v[0],v[1],v[2]); lock.rotation.z=(v[0]-0.02)*-1.4; lock.rotation.x=0.18; hairFront.add(lock);
   });
-  var fringe=new THREE.Mesh(new THREE.BoxGeometry(0.68,0.16,0.20),hairMat); fringe.position.set(0,2.77,0.39); fringe.rotation.z=-0.08; hairFront.add(fringe);
-  var hairSideL=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.38,0.46),hairMat); hairSideL.position.set(-0.40,2.60,0.02);
+  var fringe=new THREE.Mesh(new THREE.BoxGeometry(0.68,0.20,0.20),hairMat); fringe.position.set(0,2.84,0.40); fringe.rotation.z=-0.08; hairFront.add(fringe);
+  var hairSideL=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.44,0.46),hairMat); hairSideL.position.set(-0.40,2.61,0.02);
   var hairSideR=hairSideL.clone(); hairSideR.position.x=0.40;
   var cap=hairMat;
   var brim=hairFront;
@@ -420,7 +420,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   scene.add(player);
   // expose pivots for anim
   
-  player.userData={legL:legPivotL,legR:legPivotR,armL:armPivotL,armR:armPivotR,skinParts:{torso:torso.material,arms:armL.material,legs:legL.material,pack:pack.material,head:head.material,cap:cap,stripe:stripe.material,shoes:shoeMat,hands:skinMat,neonGear:neonGear,shadowHood:shadowHood,flameCrest:flameCrest,mask:mask}};
+  player.userData={legL:legPivotL,legR:legPivotR,armL:armPivotL,armR:armPivotR,skinParts:{torso:torso.material,arms:armL.material,legs:legL.material,pack:pack.material,head:head.material,hair:hairMat,stripe:stripe.material,shoes:shoeMat,hands:skinMat,neonGear:neonGear,shadowHood:shadowHood,flameCrest:flameCrest,mask:mask}};
   applySkin();
 
   // Obstacle factories
