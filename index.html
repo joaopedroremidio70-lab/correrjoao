@@ -370,6 +370,14 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   var head=new THREE.Mesh(new THREE.BoxGeometry(0.76,0.76,0.76), mat(0xfbbf24,0.6)); head.position.y=2.25; head.castShadow=true;
   var cap=new THREE.Mesh(new THREE.BoxGeometry(0.82,0.20,0.82), mat(0xdc2626,0.6)); cap.position.y=2.66;
   var brim=new THREE.Mesh(new THREE.BoxGeometry(0.82,0.08,0.38), mat(0xdc2626,0.6)); brim.position.set(0,2.55,-0.56);
+  // Cabelo estilizado em mechas, inspirado no visual dos avatares de jogos blocky.
+  var hairBase=new THREE.Mesh(new THREE.BoxGeometry(0.86,0.25,0.84),cap.material); hairBase.position.set(0,2.69,0.015);
+  var hairSideL=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.34,0.72),cap.material); hairSideL.position.set(-0.39,2.48,-0.02);
+  var hairSideR=hairSideL.clone(); hairSideR.position.x=0.39;
+  var hairTufts=new THREE.Group();
+  [[-0.27,2.78,-0.12,0.28],[-0.10,2.86,-0.08,0.34],[0.08,2.82,-0.06,0.30],[0.25,2.76,-0.10,0.25],[0.02,2.73,0.18,0.22]].forEach(function(v){var tuft=new THREE.Mesh(new THREE.ConeGeometry(0.16,v[3],5),cap.material);tuft.position.set(v[0],v[1],v[2]);tuft.rotation.z=(v[0]*-1.5);tuft.rotation.x=-0.22;hairTufts.add(tuft);});
+  var browL=new THREE.Mesh(new THREE.BoxGeometry(0.19,0.045,0.04),faceEyeMat); browL.position.set(-0.16,2.36,0.405); browL.rotation.z=-0.12;
+  var browR=browL.clone(); browR.position.x=0.16; browR.rotation.z=0.12;
 
   // Detalhes extras do personagem: rosto, jaqueta e tênis
   var torsoStripe=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.66,0.035),mat(0x0ea5e9,0.35,0.15)); torsoStripe.position.set(0,1.32,0.272);
@@ -385,7 +393,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   var shoeL=new THREE.Mesh(new THREE.BoxGeometry(0.44,0.20,0.56),shoeMat); shoeL.position.set(-0.22,-0.69,-0.08);
   var shoeR=shoeL.clone(); shoeR.position.x=0.22;
   legPivotL.add(shoeL); legPivotR.add(shoeR);
-  playerBody.add(legPivotL,legPivotR,torso,pack,armPivotL,armPivotR,head,cap,brim,torsoStripe,eyeL,eyeR,nose,smile);
+  playerBody.add(legPivotL,legPivotR,torso,pack,armPivotL,armPivotR,head,cap,brim,hairBase,hairSideL,hairSideR,hairTufts,browL,browR,torsoStripe,eyeL,eyeR,nose,smile);
   // Acessórios exclusivos: cada corredor tem uma silhueta própria no jogo.
   var neonGear=new THREE.Group();
   var earMat=mat(0x082f49,0.28,0.25), glowMat=new THREE.MeshStandardMaterial({color:0x67e8f9,emissive:0x0891b2,emissiveIntensity:1.2});
