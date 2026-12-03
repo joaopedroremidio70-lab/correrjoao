@@ -67,6 +67,21 @@
   #toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);background:#facc15;color:#111;font-weight:900;padding:8px 14px;border-radius:999px;font-size:13px;z-index:6;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}
   .hint{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;text-shadow:0 2px 8px rgba(0,0,0,.8);z-index:4;pointer-events:none;white-space:nowrap}
   #err{position:fixed;inset:auto 12px 12px 12px;background:#7f1d1d;color:#fff;padding:12px;border-radius:12px;z-index:99;display:none;font-size:13px;white-space:pre-wrap}
+
+  /* Loja e personalização */
+  .shop-open{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid rgba(250,204,21,.55);background:rgba(250,204,21,.12);color:#fde68a;font-weight:900;letter-spacing:.04em}
+  #shopOverlay{z-index:30;align-items:center;padding:16px}
+  .shop-card{width:min(560px,100%);max-height:min(82vh,720px);overflow:auto;background:rgba(2,6,23,.96);border:1px solid rgba(250,204,21,.35)}
+  .shop-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .shop-wallet{color:#fde047;font-weight:900;font-size:14px}
+  .shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .shop-item{padding:13px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.055);min-width:0}
+  .shop-item h3{margin:0 0 5px;font-size:14px}
+  .shop-item p{font-size:12px;margin:0 0 10px;min-height:34px}
+  .shop-item button{width:100%;padding:10px;border:0;border-radius:9px;background:#facc15;color:#111827;font-weight:900}
+  .shop-item button:disabled{background:#334155;color:#cbd5e1}
+  .shop-close{border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(255,255,255,.08);color:white;padding:9px 12px;font-weight:800}
+  @media(max-width:420px){.shop-grid{grid-template-columns:1fr}.shop-item p{min-height:0}}
 </style>
 </head>
 <body>
@@ -101,6 +116,7 @@
       <div><b>▼</b><span>Deslizar</span></div>
     </div>
     <button class="bigbtn" id="startBtn">▶ &nbsp;JOGAR AGORA</button>
+    <button class="shop-open" id="shopBtnStart">✦ LOJA DE PERSONAGENS E MELHORIAS</button>
     <p style="text-align:center;font-size:12px;margin-top:10px;opacity:.7">No celular: deslize o dedo ou toque nos botões abaixo • No PC: setas / WASD / Espaço</p>
   </div>
 </div>
@@ -118,6 +134,7 @@
       <div><b id="finalDist">0m</b><span>Distância</span></div>
     </div>
     <button class="bigbtn" id="againBtn">↻ &nbsp;JOGAR DE NOVO</button>
+    <button class="shop-open" id="shopBtnOver">✦ ABRIR LOJA</button>
     <button class="ghostbtn" id="menuBtn">Voltar ao início</button>
   </div>
 </div>
@@ -129,10 +146,33 @@
     <h2>PAUSADO</h2>
     <p>Respire. Os trens estão esperando.</p>
     <button class="bigbtn" id="resumeBtn">▶ CONTINUAR</button>
+    <button class="shop-open" id="shopBtnPause">✦ LOJA</button>
     <button class="ghostbtn" id="restartBtn">Reiniciar corrida</button>
   </div>
 </div>
 
+
+<div class="overlay center hidden" id="shopOverlay">
+  <div class="card shop-card">
+    <div class="shop-head">
+      <div><div style="color:#facc15;font-size:11px;font-weight:900;letter-spacing:.12em">PERSONALIZAÇÃO</div><h2 style="font-size:28px">LOJA</h2></div>
+      <div style="text-align:right"><div class="shop-wallet" id="shopWallet">0 moedas</div><button class="shop-close" id="closeShopBtn">FECHAR ✕</button></div>
+    </div>
+    <h3 style="margin:12px 0 9px;font-size:14px">PERSONAGENS</h3>
+    <div class="shop-grid" id="skinShop">
+      <div class="shop-item"><h3>Clássico</h3><p>O visual original do corredor.</p><button disabled>Selecionado</button></div>
+      <div class="shop-item"><h3>Neon</h3><p>Estilo elétrico com detalhes ciano.</p><button>Desbloquear · 150</button></div>
+      <div class="shop-item"><h3>Sombrio</h3><p>Visual escuro com acabamento violeta.</p><button>Desbloquear · 250</button></div>
+      <div class="shop-item"><h3>Chamas</h3><p>Visual vermelho com detalhes dourados.</p><button>Desbloquear · 400</button></div>
+    </div>
+    <h3 style="margin:18px 0 9px;font-size:14px">MELHORIAS PERMANENTES</h3>
+    <div class="shop-grid">
+      <div class="shop-item"><h3>Ímã de moedas</h3><p id="boostDescription">Aumenta as moedas recebidas por coleta.</p><button id="buyBoostBtn">Melhorar</button></div>
+      <div class="shop-item"><h3>Escudo</h3><p id="shieldDescription">Protege contra uma colisão por corrida.</p><button id="buyShieldBtn">Melhorar</button></div>
+    </div>
+    <p style="font-size:11px;opacity:.65;margin-top:12px">Compras e moedas ficam salvas neste dispositivo.</p>
+  </div>
+</div>
 <div class="controls" id="controls">
   <div class="group">
     <button class="cbtn" id="btnLeft" aria-label="Esquerda"><span class="inner">◀<small>Esq</small></span></button>
@@ -158,7 +198,52 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   var speed=18, baseSpeed=18, score=0, coins=0, distance=0, best=0;
   var obstacles=[], coinsArr=[], segments=[], buildings=[];
   var spawnTimer=0, coinTimer=0, runTime=0;
+  
   var audioCtx=null;
+  var wallet=0, ownedSkins=['classic'], selectedSkin='classic', coinBoostLevel=0, shieldLevel=0, runShields=0;
+  try{
+    var savedShop=JSON.parse(localStorage.getItem('correJoaoShop')||'{}');
+    wallet=Math.max(0,Number(savedShop.wallet)||0);
+    ownedSkins=Array.isArray(savedShop.ownedSkins)?savedShop.ownedSkins:['classic'];
+    if(ownedSkins.indexOf('classic')<0) ownedSkins.unshift('classic');
+    selectedSkin=ownedSkins.indexOf(savedShop.selectedSkin)>=0?savedShop.selectedSkin:'classic';
+    coinBoostLevel=Math.max(0,Math.min(3,Number(savedShop.coinBoostLevel)||0));
+    shieldLevel=Math.max(0,Math.min(3,Number(savedShop.shieldLevel)||0));
+  }catch(e){}
+  function saveShop(){try{localStorage.setItem('correJoaoShop',JSON.stringify({wallet:wallet,ownedSkins:ownedSkins,selectedSkin:selectedSkin,coinBoostLevel:coinBoostLevel,shieldLevel:shieldLevel}));}catch(e){}}
+  function addWallet(amount){wallet+=amount;saveShop();renderShop();}
+  var skinData={
+    classic:{name:'Clássico',shirt:0xf97316,pants:0x1e3a8a,accent:0x0ea5e9,skin:0xfbbf24,cap:0xdc2626},
+    neon:{name:'Neon',shirt:0x0891b2,pants:0x172554,accent:0x67e8f9,skin:0xf1c27d,cap:0x22d3ee},
+    shadow:{name:'Sombrio',shirt:0x312e81,pants:0x111827,accent:0xa78bfa,skin:0xc7a58b,cap:0x7c3aed},
+    flame:{name:'Chamas',shirt:0xb91c1c,pants:0x292524,accent:0xfbbf24,skin:0xd6a06f,cap:0xf97316}
+  };
+  function applySkin(){
+    if(!player || !player.userData.skinParts) return;
+    var d=skinData[selectedSkin]||skinData.classic, p=player.userData.skinParts;
+    p.torso.color.setHex(d.shirt); p.arms.color.setHex(d.shirt); p.legs.color.setHex(d.pants);
+    p.pack.color.setHex(d.accent); p.head.color.setHex(d.skin); p.cap.color.setHex(d.cap);
+    p.stripe.color.setHex(d.accent); p.shoes.color.setHex(0x111827);
+  }
+  function renderShop(){
+    var walletEl=document.getElementById('shopWallet'); if(!walletEl)return;
+    walletEl.textContent=wallet+' moedas';
+    var prices={neon:150,shadow:250,flame:400};
+    document.querySelectorAll('[data-skin]').forEach(function(btn){
+      var id=btn.getAttribute('data-skin'), owned=ownedSkins.indexOf(id)>=0;
+      btn.disabled=(!owned && wallet<prices[id]) || (owned && selectedSkin===id);
+      btn.textContent=selectedSkin===id?'Em uso':(owned?'Selecionar':'Desbloquear · '+prices[id]);
+    });
+    var boostCost=[120,240,400][coinBoostLevel], shieldCost=[180,320,500][shieldLevel];
+    document.getElementById('boostDescription').textContent='Nível '+coinBoostLevel+'/3 · '+(coinBoostLevel+1)+' moeda(s) extra por coleta.';
+    document.getElementById('shieldDescription').textContent='Nível '+shieldLevel+'/3 · '+shieldLevel+' proteção(ões) por corrida.';
+    var bb=document.getElementById('buyBoostBtn'), sb=document.getElementById('buyShieldBtn');
+    bb.textContent=coinBoostLevel>=3?'NÍVEL MÁXIMO':'Melhorar · '+boostCost+' moedas'; bb.disabled=coinBoostLevel>=3 || wallet<boostCost;
+    sb.textContent=shieldLevel>=3?'NÍVEL MÁXIMO':'Melhorar · '+shieldCost+' moedas'; sb.disabled=shieldLevel>=3 || wallet<shieldCost;
+  }
+  function openShop(){renderShop();document.getElementById('shopOverlay').classList.remove('hidden');}
+  function closeShop(){document.getElementById('shopOverlay').classList.add('hidden');}
+
 
   function initAudio(){ if(!audioCtx){ try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(audioCtx&&audioCtx.state==='suspended') audioCtx.resume(); }
   function beep(freq,dur,type,vol){
@@ -283,12 +368,24 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   var head=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.62,0.62), mat(0xfbbf24,0.6)); head.position.y=2.12; head.castShadow=true;
   var cap=new THREE.Mesh(new THREE.BoxGeometry(0.68,0.22,0.68), mat(0xdc2626,0.6)); cap.position.y=2.48;
   var brim=new THREE.Mesh(new THREE.BoxGeometry(0.68,0.08,0.35), mat(0xdc2626,0.6)); brim.position.set(0,2.38,-0.5);
-  playerBody.add(legPivotL,legPivotR,torso,pack,armPivotL,armPivotR,head,cap,brim);
+
+  // Detalhes extras do personagem: rosto, jaqueta e tênis
+  var torsoStripe=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.72,0.035),mat(0x0ea5e9,0.35,0.15)); torsoStripe.position.set(0,1.32,0.292);
+  var faceEyeMat=new THREE.MeshStandardMaterial({color:0x111827,roughness:0.35});
+  var eyeL=new THREE.Mesh(new THREE.SphereGeometry(0.045,12,10),faceEyeMat); eyeL.position.set(-0.13,2.16,0.306);
+  var eyeR=eyeL.clone(); eyeR.position.x=0.13;
+  var shoeMat=mat(0x111827,0.35,0.15);
+  var shoeL=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.18,0.58),shoeMat); shoeL.position.set(-0.22,-0.69,-0.08);
+  var shoeR=shoeL.clone(); shoeR.position.x=0.22;
+  legPivotL.add(shoeL); legPivotR.add(shoeR);
+  playerBody.add(legPivotL,legPivotR,torso,pack,armPivotL,armPivotR,head,cap,brim,torsoStripe,eyeL,eyeR);
   player.add(playerBody);
   player.position.set(0,0.35,0);
   scene.add(player);
   // expose pivots for anim
-  player.userData={legL:legPivotL,legR:legPivotR,armL:armPivotL,armR:armPivotR};
+  
+  player.userData={legL:legPivotL,legR:legPivotR,armL:armPivotL,armR:armPivotR,skinParts:{torso:torso.material,arms:armL.material,legs:legL.material,pack:pack.material,head:head.material,cap:cap.material,stripe:torsoStripe.material,shoes:shoeMat}};
+  applySkin();
 
   // Obstacle factories
   function makeLowBarrier(){
@@ -409,6 +506,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
     // clear obstacles/coins
     obstacles.forEach(function(o){scene.remove(o.mesh)}); coinsArr.forEach(function(c){scene.remove(c.mesh)});
     obstacles=[]; coinsArr=[];
+    runShields=shieldLevel;
     currentLane=1; targetX=0; player.position.set(0,0.35,0); playerBody.scale.y=1; playerBody.rotation.z=0;
     vy=0; isJumping=false; isSliding=false; speed=baseSpeed; score=0; coins=0; distance=0; runTime=0; spawnTimer=1.2;
     state='playing';
@@ -435,6 +533,23 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
     if(state==='playing'){ state='paused'; document.getElementById('pauseOverlay').classList.remove('hidden'); }
     else if(state==='paused'){ state='playing'; document.getElementById('pauseOverlay').classList.add('hidden'); }
   }
+
+  document.getElementById('shopBtnStart').onclick=openShop;
+  document.getElementById('shopBtnOver').onclick=openShop;
+  document.getElementById('shopBtnPause').onclick=openShop;
+  document.getElementById('closeShopBtn').onclick=closeShop;
+  document.getElementById('buyBoostBtn').onclick=function(){
+    var costs=[120,240,400], cost=costs[coinBoostLevel]; if(coinBoostLevel<3 && wallet>=cost){wallet-=cost;coinBoostLevel++;saveShop();renderShop();showToast('ÍMÃ DE MOEDAS MELHORADO');}
+  };
+  document.getElementById('buyShieldBtn').onclick=function(){
+    var costs=[180,320,500], cost=costs[shieldLevel]; if(shieldLevel<3 && wallet>=cost){wallet-=cost;shieldLevel++;saveShop();renderShop();showToast('ESCUDO MELHORADO');}
+  };
+  document.getElementById('skinShop').addEventListener('click',function(e){
+    var btn=e.target.closest('[data-skin]'); if(!btn)return;
+    var id=btn.getAttribute('data-skin'), costs={neon:150,shadow:250,flame:400};
+    if(ownedSkins.indexOf(id)<0){if(wallet<costs[id])return;wallet-=costs[id];ownedSkins.push(id);}
+    selectedSkin=id;saveShop();applySkin();renderShop();showToast(skinData[id].name.toUpperCase()+' EQUIPADO');
+  });
   document.getElementById('startBtn').onclick=startGame;
   document.getElementById('againBtn').onclick=startGame;
   document.getElementById('menuBtn').onclick=function(){ state='menu'; document.getElementById('overOverlay').classList.add('hidden'); document.getElementById('startOverlay').classList.remove('hidden'); };
@@ -446,6 +561,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
     document.getElementById('score').textContent=Math.floor(score);
     document.getElementById('coins').textContent=coins;
     document.getElementById('speedFill').style.width=Math.min(100, ((speed-baseSpeed)/(38-baseSpeed))*100+18)+'%';
+    document.getElementById('shopWallet').textContent=wallet+' moedas';
   }
 
   function animate(){
@@ -503,6 +619,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
             else if(o.type==='high'){ if(!isSliding){ crashed=true; reason='Você bateu na placa alta! Deslize com ▼ para passar por baixo.'; } }
             else if(o.type==='block'){ crashed=true; reason='Você bateu de frente no vagão! Troque de pista a tempo.'; }
             else if(o.type==='train'){ crashed=true; reason='Um trem fechou a pista! Desvie para outra pista.'; }
+            if(crashed && runShields>0){runShields--;crashed=false;showToast('ESCUDO ATIVADO!');sndCoin();}
             if(crashed){ gameOver(reason); break; }
           }
           if(o.mesh.position.z>10){ scene.remove(o.mesh); obstacles.splice(i,1); }
@@ -512,7 +629,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
           var c=coinsArr[j]; c.mesh.position.z+=move; c.mesh.rotation.y+=dt*4;
           var dz2=Math.abs(c.mesh.position.z);
           if(c.lane===currentLane && dz2<1.0 && player.position.y<1.9){
-            coins++; score+=25; sndCoin(); if(coins%10===0) showToast(coins+' MOEDAS! + bônus');
+            coins++; score+=25; addWallet(1+coinBoostLevel); sndCoin(); if(coins%10===0) showToast(coins+' MOEDAS! + bônus');
             scene.remove(c.mesh); coinsArr.splice(j,1); continue;
           }
           if(c.mesh.position.z>10){ scene.remove(c.mesh); coinsArr.splice(j,1); }
