@@ -376,7 +376,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   var hairSideR=hairSideL.clone(); hairSideR.position.x=0.39;
   var hairTufts=new THREE.Group();
   [[-0.27,2.78,-0.12,0.28],[-0.10,2.86,-0.08,0.34],[0.08,2.82,-0.06,0.30],[0.25,2.76,-0.10,0.25],[0.02,2.73,0.18,0.22]].forEach(function(v){var tuft=new THREE.Mesh(new THREE.ConeGeometry(0.16,v[3],5),cap.material);tuft.position.set(v[0],v[1],v[2]);tuft.rotation.z=(v[0]*-1.5);tuft.rotation.x=-0.22;hairTufts.add(tuft);});
-  var browL=new THREE.Mesh(new THREE.BoxGeometry(0.19,0.045,0.04),faceEyeMat); browL.position.set(-0.16,2.36,0.405); browL.rotation.z=-0.12;
+  var browL=new THREE.Mesh(new THREE.BoxGeometry(0.19,0.045,0.04),mat(0x111827,0.35)); browL.position.set(-0.16,2.36,0.405); browL.rotation.z=-0.12;
   var browR=browL.clone(); browR.position.x=0.16; browR.rotation.z=0.12;
 
   // Detalhes extras do personagem: rosto, jaqueta e tênis
