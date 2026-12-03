@@ -221,7 +221,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
     var d=skinData[selectedSkin]||skinData.classic, p=player.userData.skinParts;
     p.torso.color.setHex(d.shirt); p.arms.color.setHex(d.shirt); p.legs.color.setHex(d.pants);
     p.pack.color.setHex(d.accent); p.head.color.setHex(d.skin); p.cap.color.setHex(d.cap);
-    p.stripe.color.setHex(d.accent); p.shoes.color.setHex(0x111827);
+    p.stripe.color.setHex(d.accent); p.shoes.color.setHex(0x111827); if(p.hands) p.hands.color.setHex(d.skin);
     if(p.neonGear) p.neonGear.visible=selectedSkin==='neon';
     if(p.shadowHood) p.shadowHood.visible=selectedSkin==='shadow';
     if(p.flameCrest) p.flameCrest.visible=selectedSkin==='flame';
@@ -351,36 +351,41 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   player=new THREE.Group();
   playerBody=new THREE.Group();
   // legs
-  var legGeo=new THREE.BoxGeometry(0.32,0.75,0.32);
+  var legGeo=new THREE.BoxGeometry(0.38,0.84,0.38);
   legL=new THREE.Mesh(legGeo, mat(0x1e3a8a,0.8)); legL.position.set(-0.22,-0.35,0); legL.castShadow=true;
   legR=new THREE.Mesh(legGeo, mat(0x1e3a8a,0.8)); legR.position.set(0.22,-0.35,0); legR.castShadow=true;
-  var legPivotL=new THREE.Group(); legPivotL.position.set(-0.22,0.85,0); legL.position.set(0,-0.35,0); legPivotL.add(legL);
-  var legPivotR=new THREE.Group(); legPivotR.position.set(0.22,0.85,0); legR.position.set(0,-0.35,0); legPivotR.add(legR);
+  var legPivotL=new THREE.Group(); legPivotL.position.set(-0.22,0.85,0); legL.position.set(0,-0.40,0); legPivotL.add(legL);
+  var legPivotR=new THREE.Group(); legPivotR.position.set(0.22,0.85,0); legR.position.set(0,-0.40,0); legPivotR.add(legR);
   // shoes
   // torso
-  var torso=new THREE.Mesh(new THREE.BoxGeometry(0.95,0.95,0.55), mat(0xf97316,0.65)); torso.position.y=1.32; torso.castShadow=true;
+  var torso=new THREE.Mesh(new THREE.BoxGeometry(0.92,0.88,0.52), mat(0xf97316,0.65)); torso.position.y=1.32; torso.castShadow=true;
   // backpack
   var pack=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.7,0.28), mat(0x0ea5e9,0.6)); pack.position.set(0,1.35,0.42);
   // arms
-  var armGeo=new THREE.BoxGeometry(0.26,0.7,0.26);
+  var armGeo=new THREE.BoxGeometry(0.34,0.86,0.36);
   armL=new THREE.Mesh(armGeo, mat(0xf97316,0.65)); armR=new THREE.Mesh(armGeo, mat(0xf97316,0.65));
-  var armPivotL=new THREE.Group(); armPivotL.position.set(-0.62,1.68,0); armL.position.set(0,-0.3,0); armPivotL.add(armL);
-  var armPivotR=new THREE.Group(); armPivotR.position.set(0.62,1.68,0); armR.position.set(0,-0.3,0); armPivotR.add(armR);
+  var armPivotL=new THREE.Group(); armPivotL.position.set(-0.62,1.68,0); armL.position.set(0,-0.38,0); armPivotL.add(armL);
+  var armPivotR=new THREE.Group(); armPivotR.position.set(0.62,1.68,0); armR.position.set(0,-0.38,0); armPivotR.add(armR);
   // head + cap
-  var head=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.62,0.62), mat(0xfbbf24,0.6)); head.position.y=2.12; head.castShadow=true;
-  var cap=new THREE.Mesh(new THREE.BoxGeometry(0.68,0.22,0.68), mat(0xdc2626,0.6)); cap.position.y=2.48;
-  var brim=new THREE.Mesh(new THREE.BoxGeometry(0.68,0.08,0.35), mat(0xdc2626,0.6)); brim.position.set(0,2.38,-0.5);
+  var head=new THREE.Mesh(new THREE.BoxGeometry(0.76,0.76,0.76), mat(0xfbbf24,0.6)); head.position.y=2.25; head.castShadow=true;
+  var cap=new THREE.Mesh(new THREE.BoxGeometry(0.82,0.20,0.82), mat(0xdc2626,0.6)); cap.position.y=2.66;
+  var brim=new THREE.Mesh(new THREE.BoxGeometry(0.82,0.08,0.38), mat(0xdc2626,0.6)); brim.position.set(0,2.55,-0.56);
 
   // Detalhes extras do personagem: rosto, jaqueta e tênis
-  var torsoStripe=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.72,0.035),mat(0x0ea5e9,0.35,0.15)); torsoStripe.position.set(0,1.32,0.292);
+  var torsoStripe=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.66,0.035),mat(0x0ea5e9,0.35,0.15)); torsoStripe.position.set(0,1.32,0.272);
   var faceEyeMat=new THREE.MeshStandardMaterial({color:0x111827,roughness:0.35});
-  var eyeL=new THREE.Mesh(new THREE.SphereGeometry(0.045,12,10),faceEyeMat); eyeL.position.set(-0.13,2.16,0.306);
-  var eyeR=eyeL.clone(); eyeR.position.x=0.13;
+  var eyeL=new THREE.Mesh(new THREE.BoxGeometry(0.075,0.095,0.035),faceEyeMat); eyeL.position.set(-0.16,2.28,0.397);
+  var eyeR=eyeL.clone(); eyeR.position.x=0.16;
+  var nose=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.09,0.06),mat(0xe7a66a,0.75)); nose.position.set(0,2.19,0.414);
+  var smile=new THREE.Mesh(new THREE.BoxGeometry(0.20,0.045,0.025),mat(0x542b25,0.8)); smile.position.set(0,2.08,0.408);
+  var handMat=mat(0xfbbf24,0.8);
+  var handL=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.30,0.34),handMat); handL.position.set(0,-0.83,0); armPivotL.add(handL);
+  var handR=handL.clone(); handR.position.y=-0.83; armPivotR.add(handR);
   var shoeMat=mat(0x111827,0.35,0.15);
-  var shoeL=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.18,0.58),shoeMat); shoeL.position.set(-0.22,-0.69,-0.08);
+  var shoeL=new THREE.Mesh(new THREE.BoxGeometry(0.44,0.20,0.56),shoeMat); shoeL.position.set(-0.22,-0.69,-0.08);
   var shoeR=shoeL.clone(); shoeR.position.x=0.22;
   legPivotL.add(shoeL); legPivotR.add(shoeR);
-  playerBody.add(legPivotL,legPivotR,torso,pack,armPivotL,armPivotR,head,cap,brim,torsoStripe,eyeL,eyeR);
+  playerBody.add(legPivotL,legPivotR,torso,pack,armPivotL,armPivotR,head,cap,brim,torsoStripe,eyeL,eyeR,nose,smile);
   // Acessórios exclusivos: cada corredor tem uma silhueta própria no jogo.
   var neonGear=new THREE.Group();
   var earMat=mat(0x082f49,0.28,0.25), glowMat=new THREE.MeshStandardMaterial({color:0x67e8f9,emissive:0x0891b2,emissiveIntensity:1.2});
@@ -395,7 +400,7 @@ window.onerror=function(m,s,l){var e=document.getElementById('err');e.style.disp
   scene.add(player);
   // expose pivots for anim
   
-  player.userData={legL:legPivotL,legR:legPivotR,armL:armPivotL,armR:armPivotR,skinParts:{torso:torso.material,arms:armL.material,legs:legL.material,pack:pack.material,head:head.material,cap:cap.material,stripe:torsoStripe.material,shoes:shoeMat,neonGear:neonGear,shadowHood:shadowHood,flameCrest:flameCrest,mask:mask}};
+  player.userData={legL:legPivotL,legR:legPivotR,armL:armPivotL,armR:armPivotR,skinParts:{torso:torso.material,arms:armL.material,legs:legL.material,pack:pack.material,head:head.material,cap:cap.material,stripe:torsoStripe.material,shoes:shoeMat,hands:handMat,neonGear:neonGear,shadowHood:shadowHood,flameCrest:flameCrest,mask:mask}};
   applySkin();
 
   // Obstacle factories
