@@ -1,5 +1,5 @@
 /* Corre, João! — service worker simples para o PWA */
-const CACHE = 'corre-joao-v1';
+const CACHE = 'corre-joao-v2';
 const CORE = [
   './',
   './index.html',
